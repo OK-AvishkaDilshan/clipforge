@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #0b0b10;
+  color: #f4f4f5;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2a3a transparent;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #26263a;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.55);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes scan {
+  0% {
+    top: 0%;
+  }
+  100% {
+    top: 100%;
+  }
+}
+@keyframes faceTrack {
+  0% {
+    left: 16%;
+    top: 20%;
+  }
+  25% {
+    left: 56%;
+    top: 16%;
+  }
+  50% {
+    left: 36%;
+    top: 30%;
+  }
+  75% {
+    left: 60%;
+    top: 22%;
+  }
+  100% {
+    left: 16%;
+    top: 20%;
+  }
+}
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 26px 5px rgba(139, 92, 246, 0.35);
+  }
+}
+@keyframes zoomPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.13);
+  }
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(1.5px, -1.5px);
+  }
+  50% {
+    transform: translate(-1.5px, 1.5px);
+  }
+  75% {
+    transform: translate(1.5px, 1.5px);
+  }
+}
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-pop {
+  animation: pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.animate-floaty {
+  animation: floaty 3s ease-in-out infinite;
+}
+.animate-zoom-pulse {
+  animation: zoomPulse 1.7s ease-in-out infinite;
+}
+.animate-shake {
+  animation: shake 0.3s linear infinite;
+}
+.animate-rise {
+  animation: riseIn 0.5s ease both;
+}
+.face-track {
+  animation: faceTrack 8s ease-in-out infinite;
+}
+.pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+.marquee-track {
+  animation: marquee 28s linear infinite;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #26263a;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #8b5cf6;
+  cursor: pointer;
+  border: 2px solid #fff;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #8b5cf6;
+  cursor: pointer;
+  border: 2px solid #fff;
+}
+
+.text-stroke {
+  -webkit-text-stroke: 1.5px rgba(0, 0, 0, 0.9);
+}
